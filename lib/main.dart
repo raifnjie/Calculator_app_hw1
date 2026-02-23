@@ -118,7 +118,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
 
   Widget buildButton(String text) {
     return Padding(
-      padding: const EdgeInsets.all(8.0),
+      padding: const EdgeInsets.all(4.0),
       child: ElevatedButton(
         onPressed: () => _onButtonPressed(text),
         child: Text(
@@ -164,7 +164,9 @@ class _CalculatorPageState extends State<CalculatorPage> {
             flex: 5,
             child: GridView.count(
               crossAxisCount: 4,
-              children: [
+              physics: const NeverScrollableScrollPhysics(),
+              childAspectRatio: 1.2
+,              children: [
                 buildButton("AC"),
                 buildButton("±"),
                 buildButton("/"),
